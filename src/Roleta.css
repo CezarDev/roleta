@@ -1,0 +1,156 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Arial', sans-serif;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.container {
+  text-align: center;
+  background: white;
+  padding: 40px;
+  border-radius: 20px;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+}
+
+h1 {
+  color: #333;
+  margin-bottom: 30px;
+  font-size: 2.5rem;
+}
+
+.wheel-container {
+  position: relative;
+  width: 350px;
+  height: 350px;
+  margin: 0 auto 30px;
+}
+
+.wheel {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  position: relative;
+  overflow: hidden;
+  border: 8px solid #333;
+  transition: transform 4s cubic-bezier(0.17, 0.67, 0.12, 0.99);
+  background: conic-gradient(
+    #ff6b6b 0deg 72deg,
+    #24a50b 72deg 144deg,
+    #8db3a9 144deg 216deg,
+    #ff1be1 216deg 288deg,
+    #fcc246 288deg 360deg
+  );
+}
+
+/* A rotação será aplicada via JavaScript inline */
+
+.wheel-item {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform-origin: 0 0;
+  width: 90px;
+  height: 90px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.75rem;
+  font-weight: bold;
+  background: rgba(255, 255, 255, 0.95);
+  border-radius: 50%;
+  border: 3px solid #fff;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+  text-align: center;
+  padding: 8px;
+  line-height: 1.2;
+  color: #333;
+  word-wrap: break-word;
+}
+
+.wheel-item:nth-child(1) {
+  transform: translate(10%, 10%) rotate(0deg) translateY(-130px);
+}
+
+.wheel-item:nth-child(2) {
+  transform: translate(10%, 20%) rotate(72deg) translateY(-130px);
+}
+
+.wheel-item:nth-child(3) {
+  transform: translate(-15%, -10%) rotate(144deg) translateY(-130px);
+}
+
+.wheel-item:nth-child(4) {
+  transform: translate(-5%, -15%) rotate(216deg) translateY(-130px);
+}
+
+.wheel-item:nth-child(5) {
+  transform: translate(10%, -10%) rotate(288deg) translateY(-130px);
+}
+
+.pointer {
+  position: absolute;
+  top: -20px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 2rem;
+  color: #ff4757;
+  z-index: 10;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+button {
+  background: linear-gradient(45deg, #ff6b6b, #4ecdc4);
+  color: white;
+  border: none;
+  padding: 15px 30px;
+  font-size: 1.2rem;
+  font-weight: bold;
+  border-radius: 50px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+  margin-bottom: 20px;
+}
+
+button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+}
+
+button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.result {
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: #2ed573;
+  margin-top: 20px;
+  min-height: 2rem;
+}
+
+.result.celebrating {
+  animation: celebrate 0.6s ease-in-out;
+}
+
+@keyframes celebrate {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.2);
+  }
+}
+
+/* Confete agora é feito com canvas-confetti */
